@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1234-4567-89ab-studentmgmt01",
+    "name": "Student Management System - Spring Boot API",
+    "description": "Complete Postman collection for Student Management Spring Boot REST API (Courses + Students CRUD, PATCH, Search, Pagination, Top Scorers, Stats). First run '1. Create Course' before '3. Create Student'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "1. Create Course (BCA)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BCA\",\n  \"name\": \"Bachelor of Computer Applications\",\n  \"durationMonths\": 36\n}"
+            },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "2. Get All Courses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "3. Get Course By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/courses/1"
+          }
+        },
+        {
+          "name": "4. Delete Course By ID",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/courses/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "1. Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"BCA-101\",\n  \"name\": \"Rahul Verma\",\n  \"email\": \"rahul@example.com\",\n  \"phone\": \"9876543210\",\n  \"marks\": 85,\n  \"courseCode\": \"BCA\"\n}"
+            },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "2. Create Student (Validation Error Demo - 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"\",\n  \"name\": \"A\",\n  \"email\": \"wrong-email\",\n  \"marks\": 150,\n  \"courseCode\": \"BCA\"\n}"
+            },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "3. Get All Students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "4. Filter Students By Course",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students?course=BCA"
+          }
+        },
+        {
+          "name": "5. Search Students By Name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students?search=rahul"
+          }
+        },
+        {
+          "name": "6. Get Students (Pagination & Sorting)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/page?page=0&size=5&sortBy=marks&dir=desc"
+          }
+        },
+        {
+          "name": "7. Get Student By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "8. Get Student By Roll Number",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/roll/BCA-101"
+          }
+        },
+        {
+          "name": "9. Full Update Student (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"BCA-101\",\n  \"name\": \"Rahul Kumar Verma\",\n  \"email\": \"rahul@example.com\",\n  \"phone\": \"9876543210\",\n  \"marks\": 88,\n  \"courseCode\": \"BCA\"\n}"
+            },
+            "url": "{{baseUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "10. Update Only Marks (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marks\": 94\n}"
+            },
+            "url": "{{baseUrl}}/api/students/1/marks"
+          }
+        },
+        {
+          "name": "11. Get Top Scorers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/top?minMarks=75"
+          }
+        },
+        {
+          "name": "12. Get Student Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/stats"
+          }
+        },
+        {
+          "name": "13. Delete Student (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/students/1"
+          }
+        }
+      ]
+    }
+  ]
+}
